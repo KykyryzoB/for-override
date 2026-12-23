@@ -1,3 +1,4 @@
+-- patched: launch banner removed, showIcon falls back to icon, new 'background' window prop
 -- Rayfield Gen2 v1.3.2 (9cfdd0aa)
 -- loadstring(game:HttpGet("https://sirius.menu/gen2"))()
 --
@@ -30,7 +31,7 @@ WindowProps):l.Window local q:l.Window?,r:(()->())?if f.secureMode then g.preloa
 local function t()if not q or q.unloaded then return end q:Notify{title=h.resolve'Secure mode',content=if s==1 then h.
 resolve"An asset couldn't be cached and won't appear."else h.resolve"Some assets couldn't be cached and won't appear."}
 end if q then t()else r=t end end)end local s,t,u=n(),pcall(function()return(d(c.components.window)::WindowModule).new(p
-)end)if not t then s:Destroy()error(u,0)end local v=u::l.Window q=v local w,x=if typeof(p)=='table'then p.name or(p::any
+)end)if not t then s:Destroy()error(u,0)end local v=u::l.Window q=v if v.backgroundFrame then local bz=if typeof(p)=='table'then p.background or(p::any).Background or(p::any).backgroundImage or(p::any).BackgroundImage else nil if bz~=nil and bz~='' then pcall(g.assign,v.backgroundFrame,'Image',bz)end end local w,x=if typeof(p)=='table'then p.name or(p::any
 ).Name else nil,(v::any).configuration if typeof(w)=='string'and(x.autoSave or x.autoLoad)then local y,z=v:GetPath()if z
 then k.claim(m,w,z,v)end end local y=if typeof(p)=='table'then p.heartbeat or(p::any).Heartbeat else nil if y~=nil then
 j.start(y,function()local z=(v::any).screenGui return not v.unloaded and(z==nil or z.Parent~=nil)end)end if r then task.
@@ -101,7 +102,7 @@ local f=c.Parent.Parent.utility local g,h,i,j,k,l,m,n=d(f.variables),d(f.filesys
 pointer),d(f.HapticEngine),{},5 function m.buildCollapsedFace(o)local p=o.showIconOnly o.collapsedIcon=o:Create(
 'ImageLabel',{Name='CollapsedIcon',AnchorPoint=if p then Vector2.new(0.5,0.5)else Vector2.new(0,0.5),Position=if p then
 UDim2.fromScale(0.5,0.5)else UDim2.new(0,16,0.5,0),Size=UDim2.fromOffset(24,24),BackgroundTransparency=1,Image=o.
-showIcon,ZIndex=i.zIndex.restoreContent,ImageTransparency=1,Parent=o.main},{ImageColor3='TitlingColor'})o:Create(
+showIcon,ZIndex=i.zIndex.restoreContent,ImageTransparency=1,Parent=o.main},{ImageColor3='TitlingColor'})o.collapsedIcon.ImageColor3=Color3.fromRGB(255,255,255)o:Create(
 'UICorner',{Parent=o.collapsedIcon},{CornerRadius='PillCornerRadius'})local q=o:Create('Frame',{Name='CollapsedText',
 Visible=not p,AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,50,0.5,0),Size=UDim2.new(1,-60,0,32),
 BackgroundTransparency=1,ZIndex=i.zIndex.restoreContent,Parent=o.main})o:Create('UIListLayout',{Padding=UDim.new(0,1),
@@ -1886,8 +1887,8 @@ return N end function l.new(M)M=if typeof(M)=='table'then M else{}if M.translati
 am.setActive(M.locale or M.Locale or am.detect())local N=M.fallbackFont or M.FallbackFont if N then j.setFallbackFont(N)
 end local O=D(M.sidebarLayout or M.SidebarLayout)local P=setmetatable({name=M.name or M.Name or'Rayfield Window',
 subheading=M.subtitle or M.Subtitle,layout=O,size=A(O.mode),instances={},connections={},icon=M.icon or M.Icon,showName=M
-.showName or M.ShowName or'Rayfield',showIcon=M.showIcon or M.ShowIcon or al.icons.rayfield,showIconOnly=M.showIconOnly
-or M.ShowIconOnly or false,profileText=M.profile or M.Profile,themeProperties={},localeProperties={},tabs={},tabSections
+.showName or M.ShowName or'Rayfield',showIcon=(function()local z=M.showIcon or M.ShowIcon if z==nil or z=='' or z==0 then z=M.icon or M.Icon end if z==nil or z=='' or z==0 then z=al.icons.rayfield end return z end)(),showIconOnly=M.showIconOnly
+or M.ShowIconOnly or false,profileText=M.profile or M.Profile,background=M.background or M.Background or M.backgroundImage or M.BackgroundImage,themeProperties={},localeProperties={},tabs={},tabSections
 ={},tags={},selectedTab=nil,theme=L(M.theme or M.Theme),controls={},configuration=(function()local P=M.configuration or
 M.Configuration if not P then return{}end return{autoSave=P.autoSave or P.AutoSave,autoLoad=P.autoLoad or P.AutoLoad,
 fileName=P.fileName or P.FileName,customFolder=P.customFolder or P.CustomFolder}end)()},l)P.Flags=setmetatable({},{
@@ -1899,7 +1900,7 @@ usageAnalytics=true}P.screenGui=P:Create('ScreenGui',{Name=j.httpService:Generat
 ResetOnSpawn=false,Enabled=true,DisplayOrder=al.displayOrder.window,ZIndexBehavior=Enum.ZIndexBehavior.Global,Parent=j.
 guiContainer})P.main=P:Create('Frame',{BackgroundColor3=Color3.fromRGB(255,255,255),Name=P.name,ZIndex=1,AnchorPoint=
 Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.fromOffset((P.size.X.Offset-50),0),
-BackgroundTransparency=1,Visible=false,Parent=P.screenGui})P.drag=ac(ab.Parent.drag).new(P)P.windowCorner=P:Create(
+BackgroundTransparency=1,Visible=false,Parent=P.screenGui})P.backgroundFrame=P:Create('ImageLabel',{Name='WindowBackground',Size=UDim2.fromScale(1,1),Position=UDim2.fromScale(0,0),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=1,ImageTransparency=1,ScaleType=Enum.ScaleType.Crop,Parent=P.main})P:Create('UICorner',{Parent=P.backgroundFrame},{CornerRadius='CornerRoundness'})P.drag=ac(ab.Parent.drag).new(P)P.windowCorner=P:Create(
 'UICorner',{Parent=P.main},{CornerRadius='CornerRoundness'})P.windowStroke=P:Create('UIStroke',{Transparency=1,Parent=P.
 main},{Color='SurfaceStroke'})P.windowGradient=P:Create('UIGradient',{Rotation=270,Offset=Vector2.new(0,-0.1),Parent=P.
 main},{Color={'WindowColor',ag.toColorSequence}})P.bottomFade=P:Create('Frame',{BackgroundColor3=Color3.fromRGB(255,255,
@@ -1920,7 +1921,7 @@ LayoutOrder=1,Parent=P.topContainer})P.titleContainerLayout=P:Create('UIListLayo
 Medium),Size=UDim2.fromOffset(50,20),AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,TextSize=20,
 TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,TextTransparency=1,Parent=P.titleContainer},{FontFace='Font',
 TextColor3='TitlingColor'})end if P.icon then P.topbarIcon=P:Create('ImageLabel',{Image=P.icon,BackgroundTransparency=1,
-Size=UDim2.fromOffset(32,32),ImageTransparency=1,Parent=P.topContainer},{ImageColor3='TitlingColor'})end if P.subheading
+Size=UDim2.fromOffset(32,32),ImageTransparency=1,Parent=P.topContainer},{ImageColor3='TitlingColor'})P.topbarIcon.ImageColor3=Color3.fromRGB(255,255,255)end if P.subheading
 then P.subtitle=P:Create('TextLabel',{Text=am.t(P.subheading),Size=UDim2.fromOffset(50,12),AutomaticSize=Enum.
 AutomaticSize.X,BackgroundTransparency=1,TextSize=12,TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,
 TextTransparency=1,Parent=P.titleContainer},{TextColor3='TitlingColor',FontFace='Font'})end local Q=string.lower(M.
@@ -2160,7 +2161,7 @@ O.main},{BackgroundColor3={'WindowColor',G}})N:Create('UICorner',{Parent=O.lockS
 'ElementCornerRadius'})end function l._setContentVisible(N,O)N.elements.Visible=O N.tabList.Visible=O if O then N:
 _jumpTo(if N.selectedTab then N.selectedTab.tabPage else N.searchPage)end if N.sidebar then N.sidebar.Visible=O end end
 function l._fadeSurfaces(N,O,P)local Q={[N.windowShadow]={Transparency=if O then 0.6 else 1},[N.windowStroke]={
-Transparency=if O then 0.95 else 1},[N.bottomFade]={BackgroundTransparency=if O then 0 else 1}}if N.elementsStroke then
+Transparency=if O then 0.95 else 1},[N.bottomFade]={BackgroundTransparency=if O then 0 else 1}}if N.backgroundFrame then Q[N.backgroundFrame]={ImageTransparency=if O and N.background then 0 else 1}endif N.elementsStroke then
 Q[N.elements]={BackgroundTransparency=if O then N.layout.cardTransparency else 1}Q[N.elementsStroke]={Transparency=if O
 then 0 else 1}end for R,S in Q do if P then j.tweenService:Create(R,P,S):Play()else for T,U in S do R[T]=U end end end i
 .setProfileShown(N,O,P)end function l._fadeSelectedElementsOut(N)if N.selectedTab then local O=N.selectedTab.tabPage
@@ -2404,7 +2405,7 @@ fromRGB(28,20,24),DropdownHighlight=Color3.fromRGB(240,82,138),NeutralButton=Col
 local ad return(function(...)export type Theme=string|{[string]:any}export type Translator=(source:string,localeId:
 string)->string?export type Translations={[string]:{[string]:string}}export type WindowConfiguration={autoSave:boolean?,
 autoLoad:boolean?,fileName:string?,customFolder:string?}export type WindowProps={tagAlignment:('left'|'right')?,name:
-string?,subtitle:string?,theme:Theme?,icon:(string|number)?,showName:string?,showIcon:(string|number)?,showIconOnly:
+string?,subtitle:string?,theme:Theme?,icon:(string|number)?,showName:string?,showIcon:(string|number)?,background:(string|number)?,showIconOnly:
 boolean?,sidebarLayout:boolean?,profile:string?,configuration:WindowConfiguration?,fallbackFont:(Font|Enum.Font)?,locale
 :string?,translations:Translations?,translator:Translator?,heartbeat:string?}export type TabProps={locked:(boolean|
 string)?,Locked:(boolean|string)?,name:string?,icon:(string|number)?}export type TagProps={text:string?,title:string?,
